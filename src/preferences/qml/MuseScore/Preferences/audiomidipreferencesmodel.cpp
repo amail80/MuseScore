@@ -143,6 +143,10 @@ void AudioMidiPreferencesModel::init()
     audioConfiguration()->useSoundFontLowPassFilterChanged().onReceive(this, [this](bool) {
         emit useSoundFontLowPassFilterChanged();
     });
+
+    audioPluginsConfiguration()->needScanForPluginsOnStartChanged().onReceive(this, [this](bool) {
+        emit needAudioPluginsScanOnStartChanged();
+    });
 }
 
 QStringList AudioMidiPreferencesModel::audioDrivers() const
@@ -308,4 +312,18 @@ void AudioMidiPreferencesModel::setUseSoundFontLowPassFilter(bool value)
     }
 
     audioConfiguration()->setUseSoundFontLowPassFilter(value);
+}
+
+bool AudioMidiPreferencesModel::needAudioPluginsScanOnStart() const
+{
+    return audioPluginsConfiguration()->needScanForPluginsOnStart();
+}
+
+void AudioMidiPreferencesModel::setNeedAudioPluginsScanOnStart(bool value)
+{
+    if (value == needAudioPluginsScanOnStart()) {
+        return;
+    }
+
+    audioPluginsConfiguration()->setNeedScanForPluginsOnStart(value);
 }

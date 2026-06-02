@@ -83,6 +83,7 @@ qt_add_qml_module(preferences_qml
         internal/AdvancedTopSection.qml
         internal/AudioDriverSection.qml
         internal/AudioEngineSection.qml
+        internal/AudioPluginsSection.qml
         internal/AutomaticUpdateSection.qml
         internal/AutoSaveSection.qml
         internal/BaseSection.qml

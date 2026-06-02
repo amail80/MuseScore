@@ -34,6 +34,7 @@
 #include "midi/imidioutport.h"
 #include "midi/imidiinport.h"
 #include "playback/iplaybackconfiguration.h"
+#include "audioplugins/iaudiopluginsconfiguration.h"
 #include "interactive/iinteractive.h"
 
 namespace mu::preferences {
@@ -65,12 +66,16 @@ class AudioMidiPreferencesModel : public QObject, public muse::Contextable, publ
     Q_PROPERTY(
         bool useSoundFontLowPassFilter READ useSoundFontLowPassFilter WRITE setUseSoundFontLowPassFilter NOTIFY useSoundFontLowPassFilterChanged)
 
+    Q_PROPERTY(
+        bool needAudioPluginsScanOnStart READ needAudioPluginsScanOnStart WRITE setNeedAudioPluginsScanOnStart NOTIFY needAudioPluginsScanOnStartChanged)
+
     muse::GlobalInject<muse::audio::IAudioConfiguration> audioConfiguration;
     muse::GlobalInject<muse::midi::IMidiConfiguration> midiConfiguration;
     muse::GlobalInject<playback::IPlaybackConfiguration> playbackConfiguration;
     muse::GlobalInject<muse::midi::IMidiOutPort> midiOutPort;
     muse::GlobalInject<muse::midi::IMidiInPort> midiInPort;
     muse::GlobalInject<muse::audio::IAudioDriverController> audioDriverController;
+    muse::GlobalInject<muse::audioplugins::IAudioPluginsConfiguration> audioPluginsConfiguration;
     muse::ContextInject<muse::IInteractive> interactive = { this };
 
 public:
@@ -105,6 +110,8 @@ public:
     int onlineSoundsShowProgressBarMode() const;
     bool useSoundFontLowPassFilter() const;
 
+    bool needAudioPluginsScanOnStart() const;
+
 public slots:
     void setCurrentAudioDriverIndex(int index);
 
@@ -116,6 +123,8 @@ public slots:
     void setAutoProcessOnlineSoundsInBackground(bool value);
     void setOnlineSoundsShowProgressBarMode(int mode);
     void setUseSoundFontLowPassFilter(bool value);
+
+    void setNeedAudioPluginsScanOnStart(bool value);
 
 signals:
     void currentAudioDriverIndexChanged(int index);
@@ -133,6 +142,8 @@ signals:
     void autoProcessOnlineSoundsInBackgroundChanged();
     void onlineSoundsShowProgressBarModeChanged();
     void useSoundFontLowPassFilterChanged();
+
+    void needAudioPluginsScanOnStartChanged();
 
 private:
     muse::midi::MidiDeviceID midiInputDeviceId(int index) const;

@@ -106,6 +106,19 @@ PreferencesPage {
             }
         }
 
+        SeparatorLine {}
+
+        AudioPluginsSection {
+            scanForPluginsOnStart: audioMidiModel.needAudioPluginsScanOnStart
+
+            navigation.section: root.navigationSection
+            navigation.order: root.navigationOrderStart + 5
+
+            onScanForPluginsOnStartChangeRequested: function(scan) {
+                audioMidiModel.needAudioPluginsScanOnStart = scan
+            }
+        }
+
         SeparatorLine { visible: onlineSoundsSection.visible }
 
         OnlineSoundsSection {
@@ -118,7 +131,7 @@ PreferencesPage {
             progressBarMode: audioMidiModel.onlineSoundsShowProgressBarMode
 
             navigation.section: root.navigationSection
-            navigation.order: root.navigationOrderStart + 5
+            navigation.order: root.navigationOrderStart + 6
 
             onShowErrorDialogChangeRequested: function(value) {
                 audioMidiModel.shouldShowOnlineSoundsProcessingError = value
